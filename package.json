@@ -1,0 +1,47 @@
+{
+  "name": "create-pluggie-app",
+  "version": "0.1.0",
+  "description": "Start a Pluggie app from a starter kit: npx create-pluggie-app <dir> --template <name>.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-pluggie-app": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pluggie-app/create-pluggie-app.git"
+  },
+  "homepage": "https://github.com/pluggie-app/create-pluggie-app#readme",
+  "bugs": "https://github.com/pluggie-app/create-pluggie-app/issues",
+  "scripts": {
+    "build": "tsup src/bin.ts --format esm --platform node --target node22 --clean",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run --coverage",
+    "test:package": "node scripts/check-package.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:package"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.9",
+    "tsup": "^8.5.1",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^4.1.12"
+  }
+}
