@@ -8,6 +8,14 @@ npx https://github.com/pluggie-app/create-pluggie-app/releases/download/v0.1.0/c
 
 The package is not on npm yet, so it runs from the tarball of a release.
 
+The SDK is not on npm yet either. If `npm install` in the new app cannot find `@pluggie/sdk`, install it from its release:
+
+```sh
+npm install https://github.com/pluggie-app/pluggie-sdk-js/releases/download/v0.1.0/pluggie-sdk-0.1.0.tgz
+```
+
+For the Flutter kit, use the git dependency from the [pluggie-sdk-dart](https://github.com/pluggie-app/pluggie-sdk-dart) README.
+
 Without `--template` it lists the kits and asks for one.
 
 | Option                 | Meaning                                                                                                     |
